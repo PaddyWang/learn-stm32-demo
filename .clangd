@@ -1,0 +1,4 @@
+CompileFlags:
+  CompilationDatabase: build/Release
+  Add:
+    - -mfloat-abi=soft
