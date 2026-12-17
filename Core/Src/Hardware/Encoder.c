@@ -1,7 +1,7 @@
 #include "stm32f1xx_hal.h"
 #include "Encoder.h"
 
-int16_t Encoder_Num = 0;
+static int16_t Encoder_Num = 0;
 
 void Encoder_Init(void)
 {

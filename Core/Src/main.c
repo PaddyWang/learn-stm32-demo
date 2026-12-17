@@ -1,14 +1,15 @@
 #include "main.h"
 
 // #include "Hardware/LED.h"
-// #include "Hardware/Key.h"
+#include "Hardware/Key.h"
 // #include "Hardware/Buzzer.h"
 // #include "Hardware/LightSensor.h"
 #include "Hardware/OLED.h"
-#include "Hardware/CountSensor.h"
-#include "Hardware/Encoder.h"
-#include "Hardware/Timer.h"
-#include "Hardware/PWM.h"
+// #include "Hardware/CountSensor.h"
+// #include "Hardware/Encoder.h"
+// #include "Hardware/Timer.h"
+// #include "Hardware/PWM.h"
+#include "Hardware/Servo.h"
 
 /* Private function prototypes -----------------------------------------------*/
 void SystemClock_Config(void);
@@ -19,6 +20,8 @@ void SystemClock_Config(void);
   * @retval int
   */
 // int16_t num = 0;
+uint8_t KeyNum;
+float Angle;
 
 int main(void)
 {
@@ -29,16 +32,18 @@ int main(void)
   SystemClock_Config();
 
   // LED_Init();
-  // Key_Init();
+  Key_Init();
   // Buzzer_Init();
   // LightSensor_Init();
   // Timer_ETR_Init();
   OLED_Init();
-  CountSensor_Init();
-  PWM_Init();
+  Servo_Init();
+  // CountSensor_Init();
+  // PWM_Init(TIM_CHANNEL_1, 100);
   // Encoder_Init();
-  OLED_ShowString(1, 1, "Count:");
-  OLED_ShowString(2, 1, "Num:");
+  // OLED_ShowString(1, 1, "Count:");
+  // OLED_ShowString(2, 1, "Num:");
+  OLED_ShowString(1, 1, "Angle:");
   
   while (1)
   {
@@ -54,13 +59,25 @@ int main(void)
     //   Buzzer_Off();
     // }
 
-    for (uint16_t i = 0; i < 100; i++) {
-      PWM_SetCompare1(i);
-      HAL_Delay(10);
-    }
-    for (uint16_t i = 0; i < 100; i++) {
-      PWM_SetCompare1(100 - i);
-      HAL_Delay(10);
+    // for (uint16_t i = 0; i < 100; i++) {
+    //   PWM_SetCompare(i);
+    //   HAL_Delay(10);
+    // }
+    // for (uint16_t i = 0; i < 100; i++) {
+    //   PWM_SetCompare(100 - i);
+    //   HAL_Delay(10);
+    // }
+
+    KeyNum = Key_GetNum();
+    if (KeyNum == 1)
+    {
+      Angle += 30;
+      if (Angle > 180)
+      {
+        Angle = 0;
+      }
+      Servo_SetAngle(Angle);
+      OLED_ShowNum(1, 7, Angle, 3);
     }
   }
 }
