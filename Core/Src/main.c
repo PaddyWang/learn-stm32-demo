@@ -10,6 +10,7 @@
 // #include "Hardware/Timer.h"
 // #include "Hardware/PWM.h"
 #include "Hardware/Servo.h"
+#include "Hardware/Motor.h"
 
 /* Private function prototypes -----------------------------------------------*/
 void SystemClock_Config(void);
@@ -21,7 +22,8 @@ void SystemClock_Config(void);
   */
 // int16_t num = 0;
 uint8_t KeyNum;
-float Angle;
+// float Angle;
+int8_t Speed;
 
 int main(void)
 {
@@ -37,13 +39,15 @@ int main(void)
   // LightSensor_Init();
   // Timer_ETR_Init();
   OLED_Init();
-  Servo_Init();
+  // Servo_Init();
+  Motor_Init();
   // CountSensor_Init();
   // PWM_Init(TIM_CHANNEL_1, 100);
   // Encoder_Init();
   // OLED_ShowString(1, 1, "Count:");
   // OLED_ShowString(2, 1, "Num:");
-  OLED_ShowString(1, 1, "Angle:");
+  // OLED_ShowString(1, 1, "Angle:");
+  OLED_ShowString(1, 1, "Speed:");
   
   while (1)
   {
@@ -69,16 +73,26 @@ int main(void)
     // }
 
     KeyNum = Key_GetNum();
+    // if (KeyNum == 1)
+    // {
+    //   Angle += 30;
+    //   if (Angle > 180)
+    //   {
+    //     Angle = 0;
+    //   }
+    //   Servo_SetAngle(Angle);
+    //   OLED_ShowNum(1, 7, Angle, 3);
+    // }
     if (KeyNum == 1)
     {
-      Angle += 30;
-      if (Angle > 180)
+      Speed += 20;
+      if (Speed > 100)
       {
-        Angle = 0;
+        Speed = -100;
       }
-      Servo_SetAngle(Angle);
-      OLED_ShowNum(1, 7, Angle, 3);
     }
+    Motor_SetSpeed(Speed);
+    OLED_ShowSignedNum(1, 7, Speed, 3);
   }
 }
 

@@ -26,8 +26,8 @@ void PWM_Init(uint32_t Channel, uint16_t Period)
   // __HAL_AFIO_REMAP_SWJ_NOJTAG();
   // GPIO_InitStruct.Pin = GPIO_PIN_15;
 
-  // TIM2_CH2 默认映射到 PA1
-  GPIO_InitStruct.Pin = GPIO_PIN_1;
+  // TIM2_CH3 默认映射到 PA2
+  GPIO_InitStruct.Pin = GPIO_PIN_2;
   GPIO_InitStruct.Mode = GPIO_MODE_AF_PP;
   GPIO_InitStruct.Pull = GPIO_NOPULL;
   GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
@@ -35,7 +35,7 @@ void PWM_Init(uint32_t Channel, uint16_t Period)
   
   // 3. 配置定时器
   htim2.Instance = TIM2;
-  htim2.Init.Prescaler = 8 - 1;          // 8 MHz / 8 = 1 MHz，每计数 1 us
+  htim2.Init.Prescaler = 4 - 1;          // 8 MHz / 8 = 1 MHz，每计数 1 us
   htim2.Init.CounterMode = TIM_COUNTERMODE_UP;
   htim2.Init.Period = Period - 1;       // 20000 个计数对应 20 ms
   htim2.Init.ClockDivision = TIM_CLOCKDIVISION_DIV1;
