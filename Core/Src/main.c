@@ -1,16 +1,17 @@
 #include "main.h"
 
 // #include "Hardware/LED.h"
-#include "Hardware/Key.h"
+// #include "Hardware/Key.h"
 // #include "Hardware/Buzzer.h"
 // #include "Hardware/LightSensor.h"
 #include "Hardware/OLED.h"
 // #include "Hardware/CountSensor.h"
 // #include "Hardware/Encoder.h"
 // #include "Hardware/Timer.h"
-// #include "Hardware/PWM.h"
-#include "Hardware/Servo.h"
-#include "Hardware/Motor.h"
+#include "Hardware/PWM.h"
+// #include "Hardware/Servo.h"
+// #include "Hardware/Motor.h"
+#include "Hardware/IC.h"
 
 /* Private function prototypes -----------------------------------------------*/
 void SystemClock_Config(void);
@@ -34,23 +35,27 @@ int main(void)
   SystemClock_Config();
 
   // LED_Init();
-  Key_Init();
+  // Key_Init();
   // Buzzer_Init();
   // LightSensor_Init();
   // Timer_ETR_Init();
   OLED_Init();
   // Servo_Init();
-  Motor_Init();
+  // Motor_Init();
   // CountSensor_Init();
-  // PWM_Init(TIM_CHANNEL_1, 100);
+  IC_Init(TIM_CHANNEL_1);
+  PWM_Init(TIM_CHANNEL_1, 100);
+  PWM_SetPrescaler(80 - 1); // Freq = 8MHZ / (PSC + 1) / 100
+  PWM_SetCompare(50);       // Duty = CCR / 100
   // Encoder_Init();
   // OLED_ShowString(1, 1, "Count:");
   // OLED_ShowString(2, 1, "Num:");
   // OLED_ShowString(1, 1, "Angle:");
-  OLED_ShowString(1, 1, "Speed:");
+  OLED_ShowString(1, 1, "Freq:");
   
   while (1)
   {
+    OLED_ShowNum(1, 6, IC_GetFreq(), 5);
     // OLED_ShowNum(1, 7, Timer_GetCount(), 5);
     // OLED_ShowNum(2, 7, Timer_GetCounter(), 5);
     // OLED_ShowNum(2, 7, Timer_GetCounter(), 5);
@@ -72,7 +77,7 @@ int main(void)
     //   HAL_Delay(10);
     // }
 
-    KeyNum = Key_GetNum();
+    // KeyNum = Key_GetNum();
     // if (KeyNum == 1)
     // {
     //   Angle += 30;
@@ -83,16 +88,16 @@ int main(void)
     //   Servo_SetAngle(Angle);
     //   OLED_ShowNum(1, 7, Angle, 3);
     // }
-    if (KeyNum == 1)
-    {
-      Speed += 20;
-      if (Speed > 100)
-      {
-        Speed = -100;
-      }
-    }
-    Motor_SetSpeed(Speed);
-    OLED_ShowSignedNum(1, 7, Speed, 3);
+    // if (KeyNum == 1)
+    // {
+    //   Speed += 20;
+    //   if (Speed > 100)
+    //   {
+    //     Speed = -100;
+    //   }
+    // }
+    // Motor_SetSpeed(Speed);
+    // OLED_ShowSignedNum(1, 7, Speed, 3);
   }
 }
 
